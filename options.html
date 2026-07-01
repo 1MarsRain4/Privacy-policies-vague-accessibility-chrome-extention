@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>扩展选项 - 隐私政策助手</title></head>
+<body style="font-family: system-ui; padding: 20px;">
+<h3>⚙️ 大模型 API 设置</h3>
+<p>当前默认已内置您的阿里云百炼配置，如需修改请填写下方内容并保存。</p>
+<label>API Base URL (例如 https://.../compatible-mode/v1):<br>
+<input type="text" id="apiBaseUrl" style="width: 100%;" placeholder="https://ws-ozc31171iu7pkkw0.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"></label><br><br>
+<label>API Key:<br>
+<input type="password" id="apiKey" style="width: 100%;"></label><br><br>
+<button id="saveBtn">保存配置</button>
+<div id="status" style="margin-top: 12px;"></div>
+<script>
+  // 加载已有配置
+  chrome.storage.sync.get(['openaiApiBaseUrl', 'openaiApiKey'], (res) => {
+    if (res.openaiApiBaseUrl) document.getElementById('apiBaseUrl').value = res.openaiApiBaseUrl;
+    if (res.openaiApiKey) document.getElementById('apiKey').value = res.openaiApiKey;
+  });
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    const baseUrl = document.getElementById('apiBaseUrl').value.trim();
+    const key = document.getElementById('apiKey').value.trim();
+    chrome.storage.sync.set({ openaiApiBaseUrl: baseUrl, openaiApiKey: key }, () => {
+      document.getElementById('status').innerText = '✅ 配置已保存，将覆盖默认内置配置。';
+      setTimeout(() => document.getElementById('status').innerText = '', 2000);
+    });
+  });
+</script>
+</body>
+</html>

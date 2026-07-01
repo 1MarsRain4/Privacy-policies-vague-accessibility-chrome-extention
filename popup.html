@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 450px; font-family: system-ui; margin: 0; padding: 16px; background: #f9fafb; }
+    .container { display: flex; flex-direction: column; gap: 16px; }
+    button { background: #1e3a8a; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    .score-card { background: white; border-radius: 12px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .score-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .grade { font-weight: bold; font-size: 1.2em; }
+    .analysis { max-height: 300px; overflow-y: auto; font-size: 13px; line-height: 1.4; background: #f3f4f6; padding: 12px; border-radius: 8px; }
+    .loader { border: 2px solid #e5e7eb; border-top: 2px solid #1e3a8a; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; margin: 0 auto; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .badge { font-size: 12px; background: #e5e7eb; padding: 2px 8px; border-radius: 20px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h3>🔍 隐私政策模糊性评价</h3>
+  <button id="analyzeBtn">🚀 分析当前页面隐私政策</button>
+  <div id="resultArea" style="display: none;">
+    <div class="score-card">
+      <div class="score-row"><strong>表述模糊性总分</strong><span id="fuzzyTotal">--</span></div>
+      <div class="score-row"><span>等级</span><span id="grade" class="grade">--</span></div>
+      <div class="score-row"><span>告知明确性</span><span id="clarity">--</span></div>
+      <div class="score-row"><span>可读性</span><span id="readability">--</span></div>
+      <div class="score-row"><span>权利完整性</span><span id="rights">--</span></div>
+      <div class="score-row"><span>信息安全性</span><span id="security">--</span></div>
+      <div class="score-row"><span>可达性(辅助)</span><span id="access">--</span></div>
+      <div class="score-row"><span>互动性(辅助)</span><span id="interact">--</span></div>
+    </div>
+    <details>
+      <summary>缺失项详情</summary>
+      <div id="missingDetails" style="font-size:12px; margin-top:5px;"></div>
+    </details>
+    <div style="margin-top: 12px;">
+      <h4>大模型分析</h4>
+      <div id="aiAnalysis" class="analysis">等待分析...</div>
+    </div>
+  </div>
+  <div id="loading" style="display: none; text-align: center;"><div class="loader"></div><p>提取并分析中...</p></div>
+  <div id="errorMsg" style="color:red; display:none;"></div>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

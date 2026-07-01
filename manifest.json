@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "隐私政策模糊性评价助手",
+  "version": "1.0",
+  "description": "自动提取隐私政策文本，结合量化评价与大模型分析",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "<all_urls>",
+    "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src https://* http://* ws://* wss://*"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "128": "icons/icon128.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "icons": { "128": "icons/icon128.png" }
+}
